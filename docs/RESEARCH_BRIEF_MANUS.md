@@ -269,3 +269,200 @@ A task is complete when:
 3. CSV column names match this brief exactly (they are consumed by code).
 4. Contradictions between sources are reported, not silently resolved.
 5. Each task ships a ≤10-line summary of the **three findings that most change our plan**.
+
+---
+
+# Part II — Strategy research (added 2026-08-19)
+
+These tasks follow the four internal research passes recorded in `docs/research/`. **All four ran
+behind an allow-listed egress proxy and worked from search-index extracts rather than fetched
+primary sources.** The findings are directionally consistent across independent sources, but no
+figure in those reports has been read at its issuing authority. R7 exists to fix that; R8–R10 close
+the gaps those passes could not reach at all.
+
+The ground rules in Part I apply unchanged — primary sources only, retrieval metadata for every
+fact, `NOT_STATED` rather than inference, contradictions reported rather than resolved.
+
+---
+
+## R7 — Re-verify the market figures at source  *(do first; everything else depends on it)*
+
+Take each figure below to the authority that issued it, confirm or correct it, and record the exact
+URL, page title, retrieval date and the verbatim supporting sentence. Where a figure cannot be
+confirmed at source, mark it `UNVERIFIED` — do not substitute a different number from a secondary
+outlet.
+
+**Georgia / Kazakhstan / Armenia / Serbia** (source: `docs/research/market-cis-balkans.md`)
+- Georgia 2025 migration balance: 20,139 Russian immigrants vs 19,226 emigrants (net +913) —
+  Geostat. Also the 2024 census stock figures (~37,715 Russians; 133,857 foreigners).
+- Kazakhstan temporary-residence permits issued to Russian citizens, 2022 vs 2025 (138,259 → 69,894)
+  and the three-year decline in permanent residence — Ministry of Internal Affairs / Bureau of
+  National Statistics.
+- Armenia: the **5,924 foreign IT employees** figure, plus sector employment −5.4% and taxpayers
+  −12.4% — Statistical Committee of Armenia and/or the Ministry of High-Tech Industry. This one
+  contradicts widely repeated press claims of "50,000 Russian programmers"; establish which is right
+  and what each is actually counting.
+- Serbia: residence-permit application series (20,270 → 24,704 → 28,223) and the ~48,000 Russians
+  holding valid residence in Jan 2025 — MUP Serbia.
+- **Regulatory deadlines, which matter most:** Georgia's 1 Mar 2026 labour-migration reform
+  (right-to-work requirement for self-employed 1%-tax individuals, 2,000 GEL fine, 1 Jan 2027
+  deadline) and Armenia's replacement Law on Foreigners effective 1 Nov 2026 **including its annual
+  quota**. Get the actual legal instruments, their numbers, and their operative text.
+
+**UAE / Thailand / Vietnam** (source: `docs/research/market-uae-sea.md`)
+- GDRFA Dubai: 1.05M new residency permits and 66,000 Golden Visas in H1 2026; the 100%-digital and
+  four-minute-average-transaction claims; UAE Pass 11M users.
+- The **ICP statement of July 2025** that no commercial or consultancy entity is a recognised
+  authorised intermediary — find the original statement and quote it exactly. This is load-bearing
+  for the UAE recommendation.
+- Thailand BOI: LTR approvals (~7,000 in three years) and DTV applications (~35,000 in year one).
+- Thailand rule-change log: confirm the ~6 material changes in 13 months, with instrument dates —
+  the 17→7 visa category consolidation (Aug 2025), visa-free 60→30 days (May 2026), land-border
+  caps (Jan 2026).
+- Vietnam: total foreign workers (~135–162k); confirm that the 10-year Golden Visa still has no
+  decree number and no National Assembly schedule.
+
+**Category consolidation** (source: `docs/research/product-landscape.md`)
+- Boundless' acquisition of Localyze (1 Oct 2025) and the layoffs six days prior — press release or
+  filing, not aggregator.
+- SimpleCitizen's status as "a Fragomen company".
+- **Handbook Germany's ~€9.94M 2023–2025 funding and the Dec 2025 grant lapse** — this figure
+  underwrites the "content maintenance doesn't amortise" argument, so it needs a real source
+  (BMI/BAMF funding records, Bundeshaushalt, or the operator's own reporting).
+- **Deel's in-house UAE immigration licence and UAE government partnership.**
+
+**Artifacts**
+- `A19_figure_verification.csv` — `claim, source_report, original_figure, verified_figure,
+  authority, url, retrieved_at, quote, status(CONFIRMED|CORRECTED|UNVERIFIED)`
+- `A20_regulatory_instruments/` — PDF of each legal instrument named above
+- `A21_corrections.md` — every figure that came back different, and whether the correction changes
+  the conclusion it supported
+
+---
+
+## R8 — The Telegram layer in CIS/Balkans markets  *(largest single evidence gap)*
+
+**Why this matters.** In Russian-speaking relocation markets Telegram is not a channel, it *is* the
+competitive landscape — and it is the one thing the internal research could not survey at all. A
+recommendation to build a Telegram bot cannot be made responsibly without knowing what already runs
+there.
+
+**Survey, for Georgia, Serbia, Armenia and Kazakhstan:**
+- **Relocation bots**: what exists, what each does (appointment slots, document checklists, tax
+  reminders, bank-account guidance, legal Q&A), subscriber counts where visible, whether paid,
+  whether maintained (last update), and whether any offers *stateful per-user tracking* as opposed
+  to broadcast content.
+- **Communities**: the major channels and chats per city (Tbilisi, Belgrade, Yerevan, Almaty/Astana),
+  membership numbers, activity level, moderation model, and whether they monetise.
+- **Paid concierge services operating through Telegram** — what they charge, for what.
+- **Government presence**: any official Telegram channel or bot run by a state body in these four
+  countries (Georgia's PSDA/my.gov.ge, Serbia's eUprava, Kazakhstan's eGov all worth checking).
+- **The Termin/appointment-notification bot pattern in Germany** — how these work, how many users,
+  how they source slot data, whether any have been blocked or sued. This is the pattern named as the
+  most promising wedge, so establish whether it is legally and technically durable.
+
+**Also establish:** whether any of these bots handle document uploads, and if so how they present
+that to users — and whether any have been removed, banned or breached.
+
+**Artifacts**
+- `A22_telegram_landscape.csv` — `country, name, type(bot|channel|chat), url, subscribers,
+  paid(yes/no), stateful(yes/no), last_active, what_it_does, notes`
+- `A23_telegram_assessment.md` — is the Telegram space in these markets crowded, thin or empty?
+  Does a stateful product have room, or is broadcast content already sufficient for users?
+- `A24_termin_bot_pattern.md` — how German appointment-notification bots work, their scale, and
+  their legal exposure
+
+---
+
+## R9 — State encroachment: what governments are about to do for free
+
+**Why this matters.** The strongest structural argument against the product is that governments are
+absorbing the valuable layer themselves. Every market surveyed showed it. We need to know how far
+along this is where we actually operate.
+
+**Establish, for Germany first:**
+- **Auslandsportal / digital.diplo.de** — sources conflict on a claimed **nationwide February 2026
+  rollout** of application status tracking, Ausländerbehörde appointment booking and online
+  renewals. Determine exactly what shipped, where, and for which permit types. If status tracking
+  and appointment booking are live nationwide, say so plainly — it removes a meaningful slice of
+  the value proposition.
+- Bavaria and Munich specifically: BayernID / BundID coverage, digital Anmeldung availability, KVR
+  online services, and the Ausländerbehörde's own digital roadmap.
+- The **OZG** (Onlinezugangsgesetz) successor programme status and what it commits to for
+  migration-related services, with dates.
+
+**Then, briefly, for comparison:** Serbia's `welcometoserbia.gov.rs` (confirm the electronic-only,
+15-day single-permit claim), Portugal's AIMA renewal portal, Estonia's e-Residency, and UAE Pass /
+GDRFA self-service.
+
+**The question to answer explicitly:** in 24 months, which parts of the current KI Kompass value
+proposition will the German state provide for free — and which parts (specifically the cross-agency
+dependency graph that spans ministries) will it structurally still not provide?
+
+**Artifacts**
+- `A25_state_services_roadmap.md` — per service: what exists now, what is committed, with dates and
+  sources
+- `A26_encroachment_analysis.md` — a two-column table of "state will cover this" vs "state
+  structurally cannot cover this", with the reasoning for each
+
+---
+
+## R10 — B2B2C buyers: who already pays
+
+**Why this matters.** The recommendation is to pivot the payer rather than the place. That is only
+actionable with named buyers, budget lines and prices.
+
+**Munich and Bavaria — identify and profile:**
+- **Employers relocating international engineers**: the large Munich tech employers and their
+  relocation-support model (in-house mobility team, agency, or nothing). Who is big enough to have a
+  budget and small enough not to have built it themselves.
+- **Universities and research institutes** — TUM, LMU, Max Planck, Fraunhofer, Helmholtz. These have
+  Welcome Centres, international-office staff, incoming-researcher volumes, and a compliance motive.
+  Find: incoming international researcher/student numbers, existing welcome services, whether they
+  procure software, and what they currently use.
+- **Relocation agencies** serving Munich — would they buy a client-facing layer, or is that their
+  product?
+- **Chambers and public bodies**: IHK München, Agentur für Arbeit international placement, the city's
+  own Welcome Center.
+
+**For each: what do they pay today, to whom, for what?** Concrete price points matter more than
+counts. Where public procurement records exist (TED, vergabe.muenchen.de, university procurement
+portals), find actual awarded contracts for relocation or welcome services.
+
+**Also research the licensing constraint properly:** Germany's **Rechtsdienstleistungsgesetz** as it
+applies to (a) an AI assistant giving preliminary guidance on residence matters and (b) the same tool
+sold to an employer rather than to the migrant. Find the actual commentary and any case law on legal
+chatbots and *Migrationsberatung*. Report what the sources say including the disagreement — this is
+for counsel, not a conclusion.
+
+**Artifacts**
+- `A27_b2b2c_buyers.csv` — `organisation, type, segment_size, existing_provision, likely_budget_line,
+  procurement_route, contact_url, fit(high/med/low)`
+- `A28_procurement_evidence.md` — actual awarded contracts found, with values
+- `A29_rdg_analysis.md` — the RDG position on both sale models, sources quoted verbatim, labelled
+  *not legal advice*
+
+---
+
+## Part II artifact manifest
+
+| ID | File | Task |
+|---|---|---|
+| A19 | `figure_verification.csv` | R7 |
+| A20 | `regulatory_instruments/` | R7 |
+| A21 | `corrections.md` | R7 |
+| A22 | `telegram_landscape.csv` | R8 |
+| A23 | `telegram_assessment.md` | R8 |
+| A24 | `termin_bot_pattern.md` | R8 |
+| A25 | `state_services_roadmap.md` | R9 |
+| A26 | `encroachment_analysis.md` | R9 |
+| A27 | `b2b2c_buyers.csv` | R10 |
+| A28 | `procurement_evidence.md` | R10 |
+| A29 | `rdg_analysis.md` | R10 |
+
+**Sequencing:** R7 first — it can invalidate conclusions the other tasks build on. Then R9 and R10
+in parallel (both bear on the recommended direction), then R8 (only needed if a Telegram bot or a
+CIS market is actually pursued).
+
+**Not desk research:** willingness-to-pay cannot be established this way. R10 finds the buyers;
+someone then has to talk to them.
