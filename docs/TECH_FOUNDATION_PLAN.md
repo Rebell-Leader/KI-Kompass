@@ -161,6 +161,14 @@ Whether the answer to "should we pivot" is Serbia, Georgia, or "stay in Munich",
 is worth doing**, because it also fixes real defects: the silent thin-pipeline bug, the
 untranslatable titles, and content that no domain expert can review.
 
+> **Prior art worth copying rather than inventing.** The Integreat teardown
+> (`docs/research/integreat-teardown.md`) documents a content platform running this exact
+> abstraction across 100+ municipal tenants: `/{region}/{language}/` as a routing dimension with
+> reserved slugs, a clean entity/translation split, and — most relevant to us — a **`mirrored_page`**
+> mechanism for shared-vs-local content, where federal content is authored once and municipal content
+> overrides it locally. That is the answer to the content-duplication problem multi-jurisdiction
+> creates. Read their model before designing §1.1–§1.3 and §2.1; their repos are Apache-2.0/MIT.
+
 ### 1.1 A `Jurisdiction` entity
 New table: `code` (`de-by-muenchen`, `rs-belgrade`, `ge-tbilisi`, `ae-dubai`), `country_code`
 (ISO 3166-1 alpha-2), `name`, `default_locale`, `supported_locales`, `timezone`, `currency`.

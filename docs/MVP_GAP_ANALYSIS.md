@@ -300,6 +300,17 @@ its public REST API (`digitalfabrik.github.io/integreat-cms/api-docs.html`, regi
 instead of re-curating Munich content by hand — which simultaneously fixes §4.1, §4.2 and §4.7, and
 turns the incumbent into a distribution partner rather than the reason you lose.
 
+> **Update (2026-08-19), from the source teardown in `docs/research/integreat-teardown.md`:**
+> The stateful-case-plan differentiation above is **confirmed** — Integreat has no per-user state of
+> any kind (no accounts, no saved progress, no deadlines, no documents; settings are device-local and
+> the chat is keyed to an expiring `device_id`). But one assumption in this section is now wrong:
+> **Integreat shipped an AI assistant in Munich in November 2025** ("Frag Integreat", branded MIA),
+> in 24 languages, on a **self-hosted** model stack with a fact-check pass and human handover — so
+> its privacy posture is better than ours (§3.3), not worse. "We have AI, they don't" is dead; the
+> line is stateless Q&A versus stateful pipeline. Their read API also turns out to require no auth at
+> all, while the **content licence is undetermined and the counterparty is the City of Munich, not
+> Digitalfabrik**. See `docs/STRATEGY_ASSESSMENT.md` §5 for what follows from this.
+
 ### 5.3 Nothing a Referat needs in order to start
 Missing entirely: cost model, EU-hosting story, operations/SLA, Datenschutzkonzept,
 Verzeichnis von Verarbeitungstätigkeiten, accessibility statement (BITV), exit and data-portability

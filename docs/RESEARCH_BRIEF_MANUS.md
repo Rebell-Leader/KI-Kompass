@@ -444,6 +444,51 @@ for counsel, not a conclusion.
 
 ---
 
+## R11 — Integreat: the questions the source code could not answer
+
+The teardown in `docs/research/integreat-teardown.md` was done by reading the repositories, because
+every Integreat-owned domain was unreachable from the research environment. That settled the
+technical questions well. Four commercial and institutional questions remain open, and each one
+changes how we approach Munich.
+
+**R11-a — The Munich contract.** Integreat has been Munich's SaaS Digital Welcome Center since
+Feb 2020. Find the actual contract value, term, renewal date and procuring department. Start at
+**`risi.muenchen.de`** (the council information system — Stadtratsbeschlüsse and Beschlussvorlagen
+naming the award), then `vergabe.muenchen.de` and TED. Secondary sources suggest Integreat prices at
+€4–15k/year tiered by population; confirm or correct for Munich specifically. **Why it matters:**
+it sets the price ceiling for anything we propose, and tells us which department holds the budget.
+
+**R11-b — The Welcome Center conflict.** Two contradictory findings are on record: that Munich's
+council **declined a physical Welcome Center** and designated Integreat the Digital Welcome Center by
+policy; and that `stadt.muenchen.de` publishes pages for a "Welcome Center München". Resolve this.
+There may be two distinct bodies — one for skilled workers (possibly IHK- or Referat für Arbeit und
+Wirtschaft-linked) and one for newcomers generally. Establish what exists today, who runs it, who
+funds it, and find the council decision itself. **Why it matters:** a proposal that argues against a
+standing council decision loses in the room.
+
+**R11-c — Content licensing.** Integreat's Munich content carries no licence declaration and is
+authored by the City of Munich. Establish: who formally holds the rights; whether any municipal open-data
+policy already covers it (Munich has an open-data portal and a "Public Money? Public Code!"
+commitment — check whether either extends to *content* as opposed to code); whether other
+municipalities using Integreat have licensed their content openly (**DL-DE/BY-2.0** or CC BY are the
+German public-sector norms); and who in the city administration would decide. **Why it matters:**
+whether we may ingest their prose, and a licensing request is a good-faith opening move.
+
+**R11-d — Digitalfabrik as partner or blocker.** Tür an Tür – Digitalfabrik gGmbH is a non-profit
+built with TU München. Establish their funding model, whether they partner with or resell to third
+parties, whether anyone has integrated against their API commercially, and whether they have an
+adjacent stateful/checklist product on their own roadmap (check repo issues, milestones, and public
+grant applications — Apache-2.0/MIT repos make roadmaps unusually visible). **Why it matters:** if a
+per-user checklist is already on their roadmap, our entire differentiation has a clock on it.
+
+**Artifacts**
+- `A30_integreat_contract.md` — award, value, term, renewal, department, with council-document links
+- `A31_welcome_center_resolution.md` — what exists, who runs it, the council decision, both readings reconciled
+- `A32_content_licensing_path.md` — rights holder, applicable policies, precedents from other municipalities, decision-maker
+- `A33_digitalfabrik_profile.md` — funding, partnership posture, roadmap evidence
+
+---
+
 ## Part II artifact manifest
 
 | ID | File | Task |
@@ -459,10 +504,15 @@ for counsel, not a conclusion.
 | A27 | `b2b2c_buyers.csv` | R10 |
 | A28 | `procurement_evidence.md` | R10 |
 | A29 | `rdg_analysis.md` | R10 |
+| A30 | `integreat_contract.md` | R11 |
+| A31 | `welcome_center_resolution.md` | R11 |
+| A32 | `content_licensing_path.md` | R11 |
+| A33 | `digitalfabrik_profile.md` | R11 |
 
-**Sequencing:** R7 first — it can invalidate conclusions the other tasks build on. Then R9 and R10
-in parallel (both bear on the recommended direction), then R8 (only needed if a Telegram bot or a
-CIS market is actually pursued).
+**Sequencing:** R7 first — it can invalidate conclusions the other tasks build on. Then **R11**
+(cheapest, highest leverage: four questions that reshape the Munich approach, and R11-b is a
+contradiction we are currently carrying in two documents). Then R9 and R10 in parallel — both bear on
+the recommended direction. R8 last, and only if a Telegram bot or a CIS market is actually pursued.
 
 **Not desk research:** willingness-to-pay cannot be established this way. R10 finds the buyers;
 someone then has to talk to them.

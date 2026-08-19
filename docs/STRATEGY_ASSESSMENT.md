@@ -232,7 +232,94 @@ Phase 0.4 first, or you are building a retention feature on the defect that lose
 
 ## 5. What to inherit from Integreat
 
-*(Teardown still running — this section is completed in the follow-up commit.)*
+Full teardown in `docs/research/integreat-teardown.md`. The researcher could not reach any
+Integreat-owned domain through the egress proxy, so instead cloned and read all three repositories
+(`integreat-cms`, `integreat-app`, `integreat-chat`, all current to 19 Aug 2026) — which for the
+technical questions is better evidence than the website would have been. Claims about pricing and
+the Munich contract are secondary and unverified.
+
+### 5.1 The good news: our differentiation is confirmed, structurally
+
+**Integreat has no per-user state at all.** Verified four independent ways: grepping the web,
+native and shared packages for `favorite|bookmark|login|signup|checklist|reminder|deadline|profile`
+returns **zero hits**; `AppSettings.ts` defines the settings type exhaustively as content language,
+selected city, intro-shown, error tracking, push toggle, theme and chat seen-counts — all
+device-local `AsyncStorage`; the CMS `User` model is editors-only. End users can write exactly three
+things: anonymous feedback, a chat thread keyed to an **expiring `device_id`**, and an A/B-test
+coin-flip row. Push is FCM broadcast per `region_language`.
+
+No accounts, no saved progress, no deadlines, no documents, no cross-device continuity. The gap the
+strategy depends on is real and it is architectural, not a backlog item.
+
+### 5.2 The bad news: "we have AI, they don't" is dead
+
+**Integreat shipped an AI assistant in Munich in November 2025** — "Frag Integreat", branded **MIA**
+in Munich — and it is more sophisticated than ours:
+
+- **24 languages**, against our one.
+- **Self-hosted `gpt-oss:120b` + `gemma3:27b` behind LiteLLM — no third-party LLM at all.** Their
+  data-protection posture is therefore *better* than ours, not worse (audit §3.3: we ship migrants'
+  profiles to Featherless/DeepSeek with no AVV).
+- OpenSearch hybrid retrieval, one index per `{region}_{language}`, header-aware chunking with
+  breadcrumbs injected, md5 differential re-indexing.
+- A pipeline we don't have: language detection → context check → parallel human-request / summarise /
+  answerable checks → strict per-document relevance gate → constrained generation → **a fact-check
+  pass** → translate back → **human handover into Zammad**.
+- Shipped to native apps in release 2026.7.2, with all-municipality rollout during 2026.
+
+This has to change the pitch. The line is no longer "AI vs. no AI" — it is **stateless Q&A vs.
+stateful pipeline**. Their assistant answers "what documents do I need for Anmeldung?" very well in
+24 languages. It cannot answer "what do *I* still have to do, by when, and what is blocking it" —
+because it has no idea who you are.
+
+It also means the AI chat should probably not be our headline feature at all. Ours is worse, in
+fewer languages, on a weaker privacy footing. Lead with the case plan.
+
+### 5.3 Can we use their content? Unresolved — and it's not a software question
+
+- **Code** is Apache-2.0 (CMS) and MIT (apps, chat). Logos are explicitly all-rights-reserved.
+- **Content licence: absent.** Zero hits for `creative commons|CC BY|Urheberrecht` in either repo.
+  Default is therefore all-rights-reserved.
+- **The counterparty is the City of Munich, not Digitalfabrik** — the city authors and owns the
+  Munich content. That makes this a conversation with the same people we'd be pitching anyway.
+- **The API is wide open**: no auth on any read endpoint (verified twice, including that their own
+  RAG backend consumes it anonymously), CORS allow-all, rate limiting only on chat. There is even a
+  `/api/v3/raw-content/` endpoint whose docstring says it is for LLM agents.
+
+Technically open, legally undetermined. The recommended tiering:
+1. **Link and cite now** — no permission needed, and it improves our answer quality immediately.
+2. **Structured facts** (addresses, opening hours, booking URLs) — low risk; facts aren't
+   copyrightable, and this fixes audit §4.1/§4.2 at a stroke.
+3. **Prose ingestion — gated on written permission.** Ask the city to publish under CC BY 4.0 or
+   DL-DE/BY-2.0. This is a reasonable ask of a "Public Money? Public Code!" signatory, and asking is
+   itself a good opening move.
+
+### 5.4 The five things to steal
+
+| # | What | Why | Effort |
+|---|---|---|---|
+| 1 | **Entity/translation split** — separate the entity from its per-language rendering | Do it *before* our schema sets. This is Phase 2.1 of the tech plan, and their model is proven at 100+ municipalities | ~1–1.5 wk |
+| 2 | **`/{region}/{language}/` as a tenant dimension everywhere**, plus reserved slugs | Exactly the jurisdiction dimension in Phase 1.1 — adopt their URL and routing shape rather than inventing one | ~1 wk |
+| 3 | **`mirrored_page`: shared-vs-local content** | Their answer to *our* multi-country problem — federal content authored once, municipal content overriding locally. If we ever run two jurisdictions this is the mechanism that stops content duplication | ~1 wk |
+| 4 | **Their `opening_hours` JSON schema, verbatim** | Makes their `/locations/` payload map onto ours identity-wise, so integration is a field mapping rather than a transform | ~1 wk |
+| 5 | **Content-addressed PDF export** | Offline matters enormously to this audience — and **our version beats theirs outright**: "*your* checklist, in your language, printable" is something a stateless product cannot produce | ~4 d |
+
+Item 3 is the one I'd prioritise beyond its position here: it is prior art for the exact problem
+Phase 1 is solving, from a team that has run it across 100+ tenants.
+
+### 5.5 Two judgements that should shape the approach
+
+**Approach as an integrator, not a challenger.** Munich's council **declined a physical Welcome
+Center and designated Integreat the Digital Welcome Center by policy**. A displacement pitch is
+arguing against a council decision. *(Flagging a conflict: earlier research surfaced
+`stadt.muenchen.de` pages for a "Welcome Center" — these may be different bodies, one for skilled
+workers and one for newcomers generally. Verify before relying on either version — added as Manus
+task R11.)*
+
+**Their no-tracking privacy posture is a real moat.** Integreat holds essentially no personal data by
+design. Our entire value proposition requires accounts, profiles and retained state. In a municipal
+procurement that contrast is not a footnote — it will be the most scrutinised part of the proposal,
+and we should arrive with the data-protection concept already written rather than be asked for it.
 
 ---
 
